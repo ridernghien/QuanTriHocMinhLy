@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Quản trị học</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📊</div>
+      <div>
+        <h1>Quản trị học</h1>
+        <p>Ôn tập trắc nghiệm</p>
+      </div>
+    </div>
+    <button id="homeBtn" class="ghost-btn hidden" type="button">← Trang chủ</button>
+  </header>
+
+  <main class="container">
+
+    <!-- Màn hình chọn đề -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <h2>Chọn đề ôn tập</h2>
+        <p>Mỗi đề gồm 40 câu trắc nghiệm 4 phương án. Bạn có thể chọn đề bất kỳ và ôn theo thứ tự của mình.</p>
+      </div>
+      <div id="examGrid" class="exam-grid"></div>
+    </section>
+
+    <!-- Màn hình làm bài -->
+    <section id="quiz" class="screen">
+      <div class="quiz-head">
+        <span id="examLabel" class="tag"></span>
+        <span id="counter"></span>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div id="questionCard" class="card question-card">
+        <p id="qNumber" class="q-number"></p>
+        <h3 id="qText"></h3>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="prevBtn" class="ghost-btn" type="button">← Câu trước</button>
+        <button id="nextBtn" class="primary-btn" type="button" disabled>Câu tiếp theo →</button>
+      </div>
+      <p class="hint">Mẹo: nhấn phím A–D để chọn, → để sang câu tiếp, ← để quay lại.</p>
+    </section>
+
+    <!-- Màn hình tổng kết -->
+    <section id="result" class="screen">
+      <div class="card result-card">
+        <div id="scoreRing" class="score-ring">
+          <div class="score-inner"><span id="scorePct">0%</span></div>
+        </div>
+        <h2 id="resultTitle"></h2>
+
+        <div class="stats">
+          <div class="stat correct">
+            <strong id="correctCount">0</strong>
+            <span>Câu đúng</span>
+          </div>
+          <div class="stat wrong">
+            <strong id="wrongCount">0</strong>
+            <span>Câu sai</span>
+          </div>
+          <div class="stat total">
+            <strong id="totalCount">0</strong>
+            <span>Tổng số câu</span>
+          </div>
+        </div>
+
+        <h4>Danh sách câu sai</h4>
+        <ul id="wrongList" class="wrong-list"></ul>
+
+        <div class="result-actions">
+          <button id="retryBtn" class="primary-btn" type="button">Làm lại đề này</button>
+          <button id="otherExamBtn" class="ghost-btn" type="button">Chọn đề khác</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Nguồn: Ngân hàng câu hỏi Quản trị học · Giữa kỳ &amp; Cuối kỳ</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
